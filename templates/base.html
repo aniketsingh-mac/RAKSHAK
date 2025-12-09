@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RAKSHAK - Cyber Toolkit</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="logo">
+        <span>RAKSHAK</span>
+      </div>
+      <nav>
+        <a href="{{ url_for('index') }}">Dashboard</a>
+        <a href="{{ url_for('password') }}">Password</a>
+        <a href="{{ url_for('phishing') }}">Phishing</a>
+        <a href="{{ url_for('malware') }}">Malware</a>
+        <a href="{{ url_for('network') }}">Network</a>
+        <a href="{{ url_for('awareness') }}">Awareness</a>
+        <a href="{{ url_for('report') }}">Report</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="{{ url_for('download_report') }}" class="btn">Download PDF</a>
+        <a href="{{ url_for('clear') }}" class="btn ghost">Clear</a>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <h1>RAKSHAK</h1>
+      </header>
+      <section class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="flashes">
+            {% for cat, msg in messages %}
+              <li class="flash {{ cat }}">{{ msg }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </section>
+    </main>
+  </div>
+</body>
+</html>

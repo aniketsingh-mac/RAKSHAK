@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>RAKSHAK Report Template</title></head>
+<body>
+<h1>RAKSHAK Report</h1>
+<p>Date: {{ date }}</p>
+<h2>Password Analysis</h2>
+<ul>{% for p in passwords %}<li>{{ p.password_masked }} - {{ p.analysis.classification }} ({{ p.analysis.score }})</li>{% endfor %}</ul>
+<h2>Phishing Analysis</h2>
+<ul>{% for p in phishing %}<li>{{ p.url }} - {{ p.analysis.classification }}</li>{% endfor %}</ul>
+</body>
+</html>

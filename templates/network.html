@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Network Analyzer (Dummy)</h2>
+<form method="post">
+  <label for="target">Target hostname or IP</label>
+  <input id="target" name="target" type="text" value="localhost" required>
+  <button class="btn" type="submit">Scan</button>
+</form>
+{% if result %}
+<div class="result">
+  <h3>Target: {{ result.target }}</h3>
+  <p>Wi-Fi: SSID={{ result.wifi_info.ssid }}, Signal={{ result.wifi_info.signal }}, Encryption={{ result.wifi_info.encryption }}</p>
+  <p>Open ports:
+  {% if result.open_ports %}
+    <ul>{% for p in result.open_ports %}<li>{{ p.port }}/{{ p.service }} - {{ p.state }}</li>{% endfor %}</ul>
+  {% else %}
+    None found (dummy).
+  {% endif %}
+  </p>
+</div>
+{% endif %}
+{% endblock %}

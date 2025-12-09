@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Awareness Tips</h2>
+<ul class="tips">
+  {% for t in tips %}
+  <li>{{ t }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

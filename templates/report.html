@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Auto-generated Report</h2>
+<p>This page previews stored results and allows PDF download.</p>
+{% if results.passwords or results.phishing or results.malware or results.network %}
+  <h3>Summary</h3>
+  <pre>{{ results|tojson(indent=2) }}</pre>
+  <a class="btn" href="{{ url_for('download_report') }}">Download PDF Report</a>
+{% else %}
+  <p>No results yet. Use the modules to generate entries that will appear here.</p>
+{% endif %}
+{% endblock %}

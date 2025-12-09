@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="cards">
+  <div class="card">
+    <h3>Password Strength</h3>
+    <p>Analyze password strength and store results.</p>
+    <a class="btn" href="{{ url_for('password') }}">Go</a>
+  </div>
+  <div class="card">
+    <h3>Phishing Detection</h3>
+    <p>Check URLs for suspicious patterns.</p>
+    <a class="btn" href="{{ url_for('phishing') }}">Go</a>
+  </div>
+  <div class="card">
+    <h3>Malware Scanner</h3>
+    <p>Upload files for a basic extension-based scan.</p>
+    <a class="btn" href="{{ url_for('malware') }}">Go</a>
+  </div>
+  <div class="card">
+    <h3>Network Analyzer</h3>
+    <p>Run a dummy host scan and see Wi-Fi info.</p>
+    <a class="btn" href="{{ url_for('network') }}">Go</a>
+  </div>
+</div>
+{% endblock %}

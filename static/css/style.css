@@ -1,0 +1,36 @@
+/* Glassmorphism-inspired styles (minimal) */
+:root{
+  --bg: linear-gradient(135deg, rgba(10,10,30,1), rgba(20,20,60,1));
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.04);
+  --accent: rgba(255,255,255,0.85);
+  --card-radius: 14px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--accent)}
+.app{display:flex;min-height:100vh}
+.sidebar{width:220px;padding:20px;background:var(--glass);backdrop-filter: blur(8px) saturate(120%);box-shadow: 0 8px 30px rgba(0,0,0,0.6)}
+.logo{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.logo img{width:34px;height:34px}
+.sidebar nav{display:flex;flex-direction:column;margin-top:14px}
+.sidebar nav a{color:var(--accent);text-decoration:none;padding:10px;border-radius:8px;margin-bottom:6px}
+.sidebar nav a:hover{background:var(--glass-2)}
+.sidebar-footer{position:absolute;bottom:20px;left:20px;right:20px}
+.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.08);text-decoration:none;color:var(--accent);border:1px solid rgba(255,255,255,0.05)}
+.btn.ghost{background:transparent}
+.main{flex:1;padding:24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px}
+.content{margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.card{background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--card-radius);backdrop-filter: blur(6px);box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+.result{margin-top:12px;background:rgba(255,255,255,0.02);padding:12px;border-radius:10px}
+form{display:flex;flex-direction:column;gap:10px;max-width:640px}
+input[type="text"],input[type="password"],input[type="url"],input[type="file"]{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--accent)}
+.flashes{list-style:none;padding:0}
+.flash{padding:8px;margin-bottom:8px;border-radius:8px}
+.tips{max-width:800px}
+@media (max-width:700px){
+  .sidebar{display:none}
+  .app{flex-direction:column}
+}
